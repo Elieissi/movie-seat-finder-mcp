@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "movie-seat-finder-mcp"
+version = "1.0.0"
+description = "Read-only Fandango and Emagine MCP server, CLI, local web UI, and seat cancellation watcher for finding the best open US movie theater seats."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Elieissi" }]
+keywords = [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "fandango",
+    "movie-showtimes",
+    "seat-map",
+    "amc",
+    "regal",
+    "cinemark",
+    "emagine",
+    "alamo-drafthouse",
+    "mjr",
+    "ticket-sniper",
+]
+dependencies = [
+    "mcp>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Elieissi/movie-seat-finder-mcp"
+Repository = "https://github.com/Elieissi/movie-seat-finder-mcp"
+Issues = "https://github.com/Elieissi/movie-seat-finder-mcp/issues"
+
+[project.scripts]
+movie-seat-finder = "seat_finder:main"
+movie-seat-finder-mcp = "mcp_server:mcp.run"
+
+[tool.setuptools]
+py-modules = ["seat_finder", "mcp_server", "web_ui"]
